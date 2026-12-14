@@ -26,7 +26,7 @@ jobs:
       - name: Install Buildozer and Cython
         run: |
           pip install --upgrade pip setuptools wheel
-          pip install buildozer==1.5.0 cython==0.29.36 virtualenv
+          pip install buildozer==1.5.0 cython==0.29.36 virtualenv appdirs colorama jinja2 packaging sh toml build
 
       - name: Build Debug APK
         run: |
@@ -56,7 +56,12 @@ jobs:
           with open("buildozer.spec", "w", encoding="utf-8") as f:
               f.write(text)
           PY
-          yes | buildozer -v android debug
+          set -o pipefail
+          yes | buildozer -v android debug 2>&1 | tee /tmp/build.log || {
+            echo "=== ПРИЧИНА ОШИБКИ ==="
+            grep -B 25 -m 1 "# Command failed:" /tmp/build.log || tail -n 25 /tmp/build.log
+            exit 1
+          }
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
