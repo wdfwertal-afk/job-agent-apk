@@ -35,9 +35,27 @@ jobs:
           ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest "$SDK/cmdline-tools/latest"
           ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "$SDK/tools/bin/sdkmanager"
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "platform-tools" "platforms;android-33" "platforms;android-34" "build-tools;34.0.0" > /dev/null
-          sed -i 's/^requirements = .*/requirements = python3,kivy==2.3.1,requests,urllib3,certifi,charset-normalizer,idna,beautifulsoup4,soupsieve,pypdf,telethon,pyaes,rsa,pyasn1/' buildozer.spec
-          sed -i '/^p4a\./d;/^android\.api\s*=/d;/^android\.minapi\s*=/d' buildozer.spec
-          printf '\np4a.branch = v2024.01.21\nandroid.api = 33\nandroid.minapi = 24\n' >> buildozer.spec
+          python3 - <<'PY'
+          import re
+          with open("buildozer.spec", "r", encoding="utf-8") as f:
+              text = f.read()
+          text = re.sub(r"(?m)^[ \t]*#?[ \t]*(requirements|android\.api|android\.minapi|android\.build_tools|android\.ndk|android\.archs|android\.accept_sdk_license|android\.skip_update|p4a\.branch)[ \t]*=.*$", "", text)
+          app_block = (
+              "[app]\n"
+              "requirements = python3,kivy==2.3.1,requests,urllib3,certifi,charset-normalizer,idna,beautifulsoup4,soupsieve,pypdf,telethon,pyaes,rsa,pyasn1\n"
+              "android.api = 33\n"
+              "android.minapi = 24\n"
+              "android.build_tools = 34.0.0\n"
+              "android.ndk = 25b\n"
+              "android.archs = arm64-v8a\n"
+              "android.accept_sdk_license = True\n"
+              "android.skip_update = True\n"
+              "p4a.branch = v2024.01.21\n"
+          )
+          text = text.replace("[app]", app_block, 1)
+          with open("buildozer.spec", "w", encoding="utf-8") as f:
+              f.write(text)
+          PY
           yes | buildozer -v android debug
 
       - name: Upload APK artifact
