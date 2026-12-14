@@ -367,8 +367,13 @@ class JobAgentRoot(BoxLayout):
 
 class JobAgentApp(App):
     def build(self):
-        return JobAgentRoot()
+        try:
+            return JobAgentRoot()
+        except Exception:
+            import traceback
+            return TextInput(text=traceback.format_exc(), readonly=True)
 
 
 if __name__ == "__main__":
     JobAgentApp().run()
+
