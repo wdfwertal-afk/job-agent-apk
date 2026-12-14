@@ -35,8 +35,9 @@ jobs:
                mkdir -p /home/runner/.buildozer/android/platform/android-sdk/tools/bin /home/runner/.buildozer/android/platform/android-sdk/cmdline-tools
                ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest /home/runner/.buildozer/android/platform/android-sdk/cmdline-tools/latest && ln -sf /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager /home/runner/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager
 
-                yes | buildozer -v android debug || true
-                 cd .buildozer/android/platform/python-for-android && python3 -m pythonforandroid.toolchain create --dist_name=jobagent --bootstrap=sdl2 --requirements=python3==3.11.9,kivy==2.3.1,requests,urllib3,certifi,charset-normalizer,idna,beautifulsoup4,soupsieve,pypdf,telethon,pyaes,rsa,pyasn1 --arch=arm64-v8a --copy-libs --storage-dir="$GITHUB_WORKSPACE/.buildozer/android/platform/build-arm64-v8a" --ndk-api=24 --ignore-setup-py --debug
+               yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/home/runner/.buildozer/android/platform/android-sdk "platforms;android-33"
+               yes | ANDROIDAPI=34 buildozer -v android debug
+
 
 
 
