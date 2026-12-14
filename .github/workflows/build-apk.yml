@@ -43,7 +43,7 @@ jobs:
           app_block = (
               "[app]\n"
               "requirements = python3,kivy==2.3.1,requests,urllib3,certifi,charset-normalizer,idna,beautifulsoup4,soupsieve,pypdf,telethon,pyaes,rsa,pyasn1\n"
-              "android.api = 33\n"
+              "android.api = 34\n"
               "android.minapi = 24\n"
               "android.build_tools = 34.0.0\n"
               "android.ndk = 25b\n"
