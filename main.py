@@ -1,3 +1,19 @@
+import sys, traceback
+def _log_crash(exc_type, exc_value, exc_tb):
+    text = "".join(traceback.format_exception(exc_type, exc_value, exc_tb))
+    for path in (
+        "/storage/emulated/0/Download/jobagent_crash.txt",
+        "/sdcard/Download/jobagent_crash.txt",
+        "jobagent_crash.txt",
+    ):
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+            break
+        except Exception:
+            pass
+sys.excepthook = _log_crash
+
 import asyncio
 import json
 import os
