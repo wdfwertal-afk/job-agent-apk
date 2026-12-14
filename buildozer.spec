@@ -11,6 +11,11 @@ fullscreen = 0
 android.permissions = INTERNET,READ_EXTERNAL_STORAGE,READ_MEDIA_DOCUMENTS
 android.api = 34
 android.minapi = 24
+android.build_tools = 34.0.0
+android.ndk = 25b
+android.accept_sdk_license = True
+android.skip_update = True
+
 android.archs = arm64-v8a
 android.allow_backup = True
 
