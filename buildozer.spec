@@ -5,7 +5,7 @@ package.domain = org.jobagent
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,json
 version = 1.0
-requirements = python3==3.11.9,kivy==2.3.1,requests,urllib3,certifi,charset-normalizer,idna,beautifulsoup4,soupsieve,pypdf,telethon,pyaes,rsa,pyasn1
+requirements = python3==3.11.9,kivy==2.3.1,requests,urllib3,certifi,charset-normalizer,idna,beautifulsoup4,soupsieve,pypdf,telethon,pyaes,rs
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET,READ_EXTERNAL_STORAGE,READ_MEDIA_DOCUMENTS
