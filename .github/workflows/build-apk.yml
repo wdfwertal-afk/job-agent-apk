@@ -18,10 +18,16 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+          sudo apt-get install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
 
       - name: Install Buildozer and Cython
         run: |
@@ -34,7 +40,7 @@ jobs:
           mkdir -p "$SDK/cmdline-tools" "$SDK/tools/bin"
           ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest "$SDK/cmdline-tools/latest"
           ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "$SDK/tools/bin/sdkmanager"
-          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "platform-tools" "platforms;android-33" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null
           python3 - <<'PY'
           import re
           with open("buildozer.spec", "r", encoding="utf-8") as f:
@@ -58,8 +64,8 @@ jobs:
           PY
           set -o pipefail
           yes | buildozer -v android debug 2>&1 | tee /tmp/build.log || {
-            echo "=== ПРИЧИНА ОШИБКИ ==="
-            grep -B 25 -m 1 "# Command failed:" /tmp/build.log || tail -n 25 /tmp/build.log
+            echo "=== ПРИЧИНА ОШИБКИ GRADLE ==="
+            grep -E "FAILURE:|What went wrong:|> |ERROR:" /tmp/build.log | tail -n 40
             exit 1
           }
 
