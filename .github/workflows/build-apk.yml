@@ -32,6 +32,9 @@ jobs:
               mkdir -p /home/runner/.buildozer/android/platform/android-sdk
                yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/home/runner/.buildozer/android/platform/android-sdk --licenses || true
                /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/home/runner/.buildozer/android/platform/android-sdk "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+               mkdir -p /home/runner/.buildozer/android/platform/android-sdk/tools/bin /home/runner/.buildozer/android/platform/android-sdk/cmdline-tools
+               ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest /home/runner/.buildozer/android/platform/android-sdk/cmdline-tools/latest && ln -sf /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager /home/runner/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager
+
                 yes | buildozer -v android debug
 
 
