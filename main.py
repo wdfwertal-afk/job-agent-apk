@@ -291,10 +291,13 @@ class JobAgentRoot(BoxLayout):
                 q_prompt = (
                     f"Города: {cfg['cities']}. Роли: {cfg['criteria']}. "
                     f"Игнорируй города из резюме, бери ТОЛЬКО города из поля Города. "
-                    f"Пиши запросы по 2 слова: вакансия (или jobs) и город, БЕЗ слов резюме, диплом, выпускник, вуз. "
+                    f"Пиши запросы из 2-3 слов: конкретная профессия из поля Роли и город "
+                    f"(например: сметчик минск, инженер пто гомель). "
+                    f"НЕ пиши общие слова вакансия или jobs. "
                     f"Верни ТОЛЬКО JSON: "
                     f'{{"tg": ["запрос1", "запрос2", "запрос3"], "web": ["запрос1", "запрос2", "запрос3"]}}'
                 )
+
                 raw = gemini_generate(cfg["g"], q_prompt)
                 raw = raw.replace("```json", "").replace("```", "").strip()
                 qs = json.loads(raw)
@@ -322,6 +325,8 @@ class JobAgentRoot(BoxLayout):
                         )
                     )
                     chats = {c.id: c for c in res.chats}
+                    self.log(f"ТГ получено: {len(res.messages)}")
+
                     for m in res.messages:
                         txt = getattr(m, "message", "") or ""
                         uid = f"tg_{m.peer_id}_{m.id}"
@@ -343,7 +348,10 @@ class JobAgentRoot(BoxLayout):
                     break
                 self.log(f"Веб поиск: {wq}")
                 try:
-                    for url in ddg_search_week(wq, max_results=5):
+                    urls = ddg_search_week(wq, max_results=5)
+                    self.log(f"Веб ссылок: {len(urls)}")
+                    for url in urls:
+
                         if not self.running:
                             break
                         if url in self.seen:
