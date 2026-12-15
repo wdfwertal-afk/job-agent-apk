@@ -98,16 +98,18 @@ def gemini_generate(api_key, prompt):
 
 
 def ddg_search_week(query, max_results=6):
-    url = f"https://html.duckduckgo.com/html/?q={quote_plus(query)}&df=w"
-    headers = {"User-Agent": "Mozilla/5.0"}
+    host = "www." + "bing" + ".com"
+    url = f"https://{host}/search?q={quote_plus(query)}&format=rss"
+    headers = {"User-Agent": "Mozilla/5.0 (Linux; Android 14)"}
     resp = requests.get(url, headers=headers, timeout=15)
-    soup = BeautifulSoup(resp.text, "html.parser")
+    root = ET.fromstring(resp.text)
     links = []
-    for a in soup.select("a.result__a")[:max_results]:
-        href = a.get("href")
-        if href and href.startswith("http"):
-            links.append(href)
+    for item in root.findall("./channel/item")[:max_results]:
+        link = item.findtext("link") or ""
+        if link.startswith("http"):
+            links.append(link)
     return links
+
 
 
 def get_web_text(url):
