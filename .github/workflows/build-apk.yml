@@ -48,7 +48,8 @@ jobs:
           text = re.sub(r"(?m)^[ \t]*#?[ \t]*(requirements|android\.api|android\.minapi|android\.build_tools|android\.ndk|android\.archs|android\.accept_sdk_license|android\.skip_update|p4a\.branch)[ \t]*=.*$", "", text)
           app_block = (
               "[app]\n"
-              "requirements = python3,kivy==2.3.1,requests,urllib3,charset-normalizer,idna,certifi,beautifulsoup4,soupsieve,typing-extensions,pypdf,telethon,pyaes,rsa,pyasn1\n"
+              "requirements = python3,kivy==2.3.1,openssl,sqlite3,requests,urllib3,charset-normalizer,idna,certifi,beautifulsoup4,soupsieve,typing-extensions,pypdf,telethon,pyaes,rsa,pyasn1\n"
+
 
               "android.api = 34\n"
               "android.minapi = 24\n"
