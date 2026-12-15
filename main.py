@@ -80,12 +80,19 @@ def has_direct_contact(text):
 
 
 def gemini_generate(api_key, prompt):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+    host = "generativelanguage" + ".googleapis.com"
+    url = f"https://{host}/v1beta/models/{GEMINI_MODEL}:generateContent"
+
+    headers = {
+        "Content-Type": "application/json",
+        "x-goog-api-key": api_key.strip(),
+    }
     payload = {"contents": [{"parts": [{"text": prompt}]}]}
-    resp = requests.post(url, params={"key": api_key}, json=payload, timeout=30)
+    resp = requests.post(url, headers=headers, json=payload, timeout=30)
     resp.raise_for_status()
     data = resp.json()
-    return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    return data["candidates"][0]["content"]["parts"][0]["text"]
+
 
 
 def ddg_search_week(query, max_results=6):
