@@ -82,16 +82,18 @@ def has_direct_contact(text):
 def gemini_generate(api_key, prompt):
     host = "generativelanguage" + ".googleapis.com"
     url = f"https://{host}/v1beta/models/{GEMINI_MODEL}:generateContent"
-
+    clean_key = "".join(ch for ch in (api_key or "") if 33 <= ord(ch) <= 126)
     headers = {
         "Content-Type": "application/json",
-        "x-goog-api-key": api_key.strip(),
+        "x-goog-api-key": clean_key,
     }
     payload = {"contents": [{"parts": [{"text": prompt}]}]}
     resp = requests.post(url, headers=headers, json=payload, timeout=30)
-    resp.raise_for_status()
+    if not resp.ok:
+        raise RuntimeError(f"HTTP {resp.status_code} len={len(clean_key)}: {resp.text[:300]}")
     data = resp.json()
     return data["candidates"][0]["content"]["parts"][0]["text"]
+
 
 
 
