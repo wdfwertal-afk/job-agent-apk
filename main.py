@@ -331,7 +331,8 @@ class JobAgentRoot(BoxLayout):
 
                     for m in res.messages:
                         txt = getattr(m, "message", "") or ""
-                        uid = f"tg_{m.peer_id}_{m.id}"
+                        uid = "tg_" + re.sub(r"\s+", "", txt.lower())[:200]
+
                         if len(txt) < 60 or uid in self.seen or not has_direct_contact(txt):
                             continue
                         self.seen.add(uid)
